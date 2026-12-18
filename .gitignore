@@ -1,0 +1,8 @@
+bin/
+obj/
+TestResults/
+traces/
+.vs/
+.idea/
+*.user
+*.suo
