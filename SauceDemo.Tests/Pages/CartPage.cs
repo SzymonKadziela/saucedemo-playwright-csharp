@@ -1,0 +1,15 @@
+namespace SauceDemo.Tests.Pages;
+
+public sealed class CartPage(IPage page) : BasePage(page)
+{
+    protected override string Path => "/cart.html";
+
+    public ILocator Items => Page.GetByTestId("inventory-item");
+
+    public async Task<IReadOnlyList<string>> GetProductNamesAsync() =>
+        await Page.GetByTestId("inventory-item-name").AllTextContentsAsync();
+
+    public async Task RemoveAsync(string productName) =>
+        await Items.Filter(new() { HasText = productName })
+            .GetByRole(AriaRole.Button, new() { Name = "Remove" }).ClickAsync();
+}
