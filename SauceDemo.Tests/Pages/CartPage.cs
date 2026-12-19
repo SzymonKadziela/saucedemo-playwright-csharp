@@ -12,4 +12,12 @@ public sealed class CartPage(IPage page) : BasePage(page)
     public async Task RemoveAsync(string productName) =>
         await Items.Filter(new() { HasText = productName })
             .GetByRole(AriaRole.Button, new() { Name = "Remove" }).ClickAsync();
+
+    public async Task<CheckoutInformationPage> CheckoutAsync()
+    {
+        await Page.GetByTestId("checkout").ClickAsync();
+        var next = new CheckoutInformationPage(Page);
+        await next.ExpectLoadedAsync();
+        return next;
+    }
 }
