@@ -17,7 +17,7 @@ public class InventoryTests : AuthenticatedTest
     {
         await Inventory.SortByAsync(SortOption.NameAscending);
 
-        Assert.That(await Inventory.GetProductNamesAsync(), Is.Ordered.Using(StringComparer.Ordinal));
+        Assert.That(await Inventory.GetProductNamesAsync(), Is.Ordered.Using<string>(StringComparer.Ordinal));
     }
 
     [Test]
@@ -25,7 +25,7 @@ public class InventoryTests : AuthenticatedTest
     {
         await Inventory.SortByAsync(SortOption.NameDescending);
 
-        Assert.That(await Inventory.GetProductNamesAsync(), Is.Ordered.Descending.Using(StringComparer.Ordinal));
+        Assert.That(await Inventory.GetProductNamesAsync(), Is.Ordered.Descending.Using<string>(StringComparer.Ordinal));
     }
 
     [Test]
