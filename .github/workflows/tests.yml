@@ -24,11 +24,7 @@ jobs:
         run: pwsh SauceDemo.Tests/bin/Release/net8.0/playwright.ps1 install --with-deps chromium
 
       - name: Run tests
-        uses: nick-fields/retry@v3
-        with:
-          timeout_minutes: 10
-          max_attempts: 3
-          command: dotnet test -c Release --no-build --logger "trx;LogFileName=results.trx" -- NUnit.NumberOfTestWorkers=1
+        run: dotnet test -c Release --no-build --logger "trx;LogFileName=results.trx"
 
       - name: Upload results and traces
         if: always()

@@ -57,9 +57,18 @@ public abstract class BaseTest : PageTest
             var screenshot = Path.Combine(dir, $"{safeName}.png");
             await Page.ScreenshotAsync(new() { Path = screenshot });
             TestContext.AddTestAttachment(screenshot);
+
             TestContext.Out.WriteLine($"[diagnostics] URL at failure: {Page.Url}");
+
+            var cookies = await Context.CookiesAsync();
+            TestContext.Out.WriteLine(
+                $"[diagnostics] cookies: {(cookies.Count == 0 ? "(none)" : string.Join(", ", cookies.Select(c => $"{c.Name}={c.Value}")))}");
+
+            var body = await Page.Locator("body").InnerTextAsync(new() { Timeout = 2000 });
+            var snippet = body.ReplaceLineEndings(" ");
+            TestContext.Out.WriteLine($"[diagnostics] body: {snippet[..Math.Min(snippet.Length, 300)]}");
         }
-        catch (PlaywrightException)
+        catch (Exception ex) when (ex is PlaywrightException or TimeoutException)
         {
             // Strona mogła już zostać zamknięta - diagnostyka jest best-effort.
         }
