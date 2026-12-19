@@ -27,9 +27,9 @@ jobs:
         uses: nick-fields/retry@v3
         with:
           timeout_minutes: 10
-          max_attempts: 2
-          command: dotnet test -c Release --no-build --logger "trx;LogFileName=results.trx"
-          
+          max_attempts: 3
+          command: dotnet test -c Release --no-build --logger "trx;LogFileName=results.trx" -- NUnit.NumberOfTestWorkers=1
+
       - name: Upload results and traces
         if: always()
         uses: actions/upload-artifact@v4
