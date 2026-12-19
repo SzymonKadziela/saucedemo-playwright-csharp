@@ -41,3 +41,10 @@ Trace: `pwsh SauceDemo.Tests/bin/Debug/net8.0/playwright.ps1 show-trace <plik.zi
 ## CI
 
 GitHub Actions (`.github/workflows/tests.yml`) buduje, instaluje Chromium, odpala testy i wrzuca wyniki + trace jako artefakty.
+
+
+## Raport
+
+[![e2e-tests](https://github.com/SzymonKadziela/saucedemo-playwright-csharp/actions/workflows/tests.yml/badge.svg)](https://github.com/SzymonKadziela/saucedemo-playwright-csharp/actions/workflows/tests.yml)
+
+**Raport Allure:** https://szymonkadziela.github.io/saucedemo-playwright-csharp/
