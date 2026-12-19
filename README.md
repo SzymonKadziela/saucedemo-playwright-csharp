@@ -48,3 +48,10 @@ GitHub Actions (`.github/workflows/tests.yml`) buduje, instaluje Chromium, odpal
 [![e2e-tests](https://github.com/SzymonKadziela/saucedemo-playwright-csharp/actions/workflows/tests.yml/badge.svg)](https://github.com/SzymonKadziela/saucedemo-playwright-csharp/actions/workflows/tests.yml)
 
 **Raport Allure:** https://szymonkadziela.github.io/saucedemo-playwright-csharp/
+
+## Decyzje i wnioski
+- Testy idą sekwencyjnie (LevelOfParallelism(1)), bo publiczne demo gubiło zawartość strony pod równoległym obciążeniem. Na własnym środowisku testowym podniósłbym liczbę workerów.
+- Logowanie przez ciasteczko w setupie skraca testy i oddziela je od logowania, które ma własne/osobe testy.
+- ExpectLoadedAsync sprawdza zawartość, nie tylko URL, bo SauceDemo zostawia adres chronionej strony nawet wtedy, gdy pokazuje logowanie.
+- Pairwise (L9) zamiast 27 kombinacji daje 9 przypadków z pokryciem każdej pary.
+- Joby w CI idą po kolei (max-parallel: 1) z tego samego powodu co lokalnie.
