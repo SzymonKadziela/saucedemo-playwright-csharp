@@ -17,9 +17,9 @@ SauceDemo.Tests/
 
 - Page Object zwraca **kolejną stronę** po nawigacji (`LoginAsync` -> `InventoryPage`), locatory są prywatne, a publiczne tylko te, na których test robi `Expect`.
 - Asercje żyją w testach. Strony mają jedynie guard `ExpectLoadedAsync`.
-- Locatory: `GetByTestId` (atrybut `data-test`) i `GetByRole` – zero XPath, zero `Thread.Sleep`; czekanie zapewniają auto-waiting i web-first assertions.
+- Locatory: `GetByTestId` (atrybut `data-test`) i `GetByRole` - zero XPath, zero `Thread.Sleep`; czekanie zapewniają auto-waiting i web-first assertions.
 - Każdy test ma własny `BrowserContext` -> izolacja i równoległe uruchamianie (`LevelOfParallelism(4)`).
-- Padnięty test zapisuje **trace** (`traces/*.zip`) – otwierasz przez `playwright show-trace`.
+- Padnięty test zapisuje **trace** (`traces/*.zip`) - otwierasz przez `playwright show-trace`.
 
 ## Uruchomienie
 
