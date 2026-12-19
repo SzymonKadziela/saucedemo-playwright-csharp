@@ -34,4 +34,5 @@ jobs:
           path: |
             **/TestResults/*.trx
             **/traces/*.zip
+            **/traces/*.png
           if-no-files-found: ignore
