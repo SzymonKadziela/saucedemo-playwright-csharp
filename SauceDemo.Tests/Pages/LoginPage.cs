@@ -6,6 +6,8 @@ public sealed class LoginPage(IPage page) : BasePage(page)
 {
     protected override string Path => "/";
 
+    protected override ILocator ReadyIndicator => LoginButton;
+
     private ILocator UsernameInput => Page.GetByTestId("username");
     private ILocator PasswordInput => Page.GetByTestId("password");
     private ILocator LoginButton => Page.GetByTestId("login-button");

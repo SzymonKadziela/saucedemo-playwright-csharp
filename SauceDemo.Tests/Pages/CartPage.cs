@@ -4,6 +4,8 @@ public sealed class CartPage(IPage page) : BasePage(page)
 {
     protected override string Path => "/cart.html";
 
+    protected override ILocator ReadyIndicator => Page.GetByTestId("title");
+
     public ILocator Items => Page.GetByTestId("inventory-item");
 
     public async Task<IReadOnlyList<string>> GetProductNamesAsync() =>

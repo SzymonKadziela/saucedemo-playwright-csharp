@@ -8,6 +8,8 @@ public sealed class InventoryPage(IPage page) : BasePage(page)
 {
     protected override string Path => "/inventory.html";
 
+    protected override ILocator ReadyIndicator => Page.GetByTestId("title");
+
     public HeaderComponent Header { get; } = new(page);
 
     public ILocator Title => Page.GetByTestId("title");

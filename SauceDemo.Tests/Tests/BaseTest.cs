@@ -4,10 +4,6 @@ using SauceDemo.Tests.Config;
 
 namespace SauceDemo.Tests.Tests;
 
-/// <summary>
-/// Baza dla wszystkich testów UI: konfiguracja kontekstu przeglądarki
-/// oraz trace (screenshoty + snapshoty DOM) zapisywany tylko dla testów, które padły.
-/// </summary>
 public abstract class BaseTest : PageTest
 {
     public override BrowserNewContextOptions ContextOptions() => new()
@@ -20,8 +16,8 @@ public abstract class BaseTest : PageTest
     [SetUp]
     public async Task StartTracing()
     {
-        // SauceDemo używa atrybutu data-test zamiast domyślnego data-testid.
         Playwright.Selectors.SetTestIdAttribute("data-test");
+        Context.SetDefaultTimeout(10_000);
 
         await Context.Tracing.StartAsync(new()
         {
@@ -40,15 +36,32 @@ public abstract class BaseTest : PageTest
         if (failed)
         {
             var safeName = Regex.Replace(TestContext.CurrentContext.Test.Name, @"[^\w\-]+", "_");
-            tracePath = Path.Combine(TestContext.CurrentContext.WorkDirectory, "traces", $"{safeName}.zip");
+            var dir = Path.Combine(TestContext.CurrentContext.WorkDirectory, "traces");
+            tracePath = Path.Combine(dir, $"{safeName}.zip");
+            await AttachFailureDiagnosticsAsync(dir, safeName);
         }
 
-        // Path = null => trace jest odrzucany (nie śmiecimy dla zielonych testów).
         await Context.Tracing.StopAsync(new() { Path = tracePath });
 
         if (tracePath is not null)
         {
             TestContext.AddTestAttachment(tracePath);
+        }
+    }
+
+    private async Task AttachFailureDiagnosticsAsync(string dir, string safeName)
+    {
+        try
+        {
+            Directory.CreateDirectory(dir);
+            var screenshot = Path.Combine(dir, $"{safeName}.png");
+            await Page.ScreenshotAsync(new() { Path = screenshot });
+            TestContext.AddTestAttachment(screenshot);
+            TestContext.Out.WriteLine($"[diagnostics] URL at failure: {Page.Url}");
+        }
+        catch (PlaywrightException)
+        {
+            // Strona mogła już zostać zamknięta - diagnostyka jest best-effort.
         }
     }
 }

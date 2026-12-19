@@ -6,6 +6,8 @@ public sealed class CheckoutOverviewPage(IPage page) : BasePage(page)
 {
     protected override string Path => "/checkout-step-two.html";
 
+    protected override ILocator ReadyIndicator => Page.GetByTestId("title");
+
     public async Task<IReadOnlyList<string>> GetProductNamesAsync() =>
         await Page.GetByTestId("inventory-item-name").AllTextContentsAsync();
 

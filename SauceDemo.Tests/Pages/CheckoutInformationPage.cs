@@ -6,6 +6,8 @@ public sealed class CheckoutInformationPage(IPage page) : BasePage(page)
 {
     protected override string Path => "/checkout-step-one.html";
 
+    protected override ILocator ReadyIndicator => Page.GetByTestId("title");
+
     public ILocator ErrorMessage => Page.GetByTestId("error");
 
     public async Task FillAsync(CheckoutInfo info)
