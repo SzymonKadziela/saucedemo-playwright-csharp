@@ -1,6 +1,7 @@
 using Microsoft.Playwright.NUnit;
 using NUnit.Framework.Interfaces;
 using SauceDemo.Tests.Config;
+using Allure.Net.Commons;
 
 namespace SauceDemo.Tests.Tests;
 
@@ -46,6 +47,7 @@ public abstract class BaseTest : PageTest
         if (tracePath is not null)
         {
             TestContext.AddTestAttachment(tracePath);
+            AllureApi.AddAttachment(tracePath, "Playwright trace");
         }
     }
 
@@ -57,6 +59,7 @@ public abstract class BaseTest : PageTest
             var screenshot = Path.Combine(dir, $"{safeName}.png");
             await Page.ScreenshotAsync(new() { Path = screenshot });
             TestContext.AddTestAttachment(screenshot);
+            AllureApi.AddAttachment(screenshot, "Screenshot at failure");
 
             TestContext.Out.WriteLine($"[diagnostics] URL at failure: {Page.Url}");
 

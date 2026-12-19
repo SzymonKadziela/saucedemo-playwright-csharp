@@ -6,3 +6,5 @@ traces/
 .idea/
 *.user
 *.suo
+allure-results/
+allure-report/

@@ -1,8 +1,10 @@
 using SauceDemo.Tests.Data;
+using Allure.NUnit;
 
 namespace SauceDemo.Tests.Tests;
 
 [TestFixture]
+[AllureNUnit]
 [Category("Inventory")]
 public class InventoryTests : AuthenticatedTest
 {

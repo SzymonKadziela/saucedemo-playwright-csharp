@@ -1,9 +1,11 @@
 using SauceDemo.Tests.Data;
 using SauceDemo.Tests.Pages;
+using Allure.NUnit;
 
 namespace SauceDemo.Tests.Tests;
 
 [TestFixture]
+[AllureNUnit]
 [Category("Login")]
 public class LoginTests : BaseTest
 {
