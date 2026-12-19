@@ -9,12 +9,18 @@ on:
 permissions:
   contents: read
   pages: write
-  id-token: write    
+  id-token: write
 
 jobs:
   test:
+    name: test (${{ matrix.browser }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 1   # jedna przeglądarka naraz, żeby nie obciążać publicznego SauceDemo
+      matrix:
+        browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v4
 
@@ -25,17 +31,19 @@ jobs:
       - name: Build
         run: dotnet build -c Release
 
-      - name: Install Playwright browsers
-        run: pwsh SauceDemo.Tests/bin/Release/net8.0/playwright.ps1 install --with-deps chromium
+      - name: Install Playwright browser
+        run: pwsh SauceDemo.Tests/bin/Release/net8.0/playwright.ps1 install --with-deps ${{ matrix.browser }}
 
       - name: Run tests
+        env:
+          BROWSER: ${{ matrix.browser }}
         run: dotnet test -c Release --no-build --logger "trx;LogFileName=results.trx"
 
       - name: Upload results and traces
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-results
+          name: test-results-${{ matrix.browser }}
           path: |
             **/TestResults/*.trx
             **/traces/*.zip
@@ -46,7 +54,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: allure-results
+          name: allure-results-${{ matrix.browser }}
           path: SauceDemo.Tests/bin/Release/net8.0/allure-results
           if-no-files-found: warn
 
@@ -58,10 +66,22 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/download-artifact@v4
+      - name: Download Allure results from all browsers
+        uses: actions/download-artifact@v4
         with:
-          name: allure-results
+          pattern: allure-results-*
+          merge-multiple: true
           path: allure-results
+
+      - name: Restore history from the previous report
+        run: |
+          mkdir -p allure-results/history
+          base="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/history"
+          for f in history.json history-trend.json duration-trend.json categories-trend.json retry-trend.json; do
+            curl -sfL "$base/$f" -o "allure-results/history/$f" || true
+            [ -s "allure-results/history/$f" ] || rm -f "allure-results/history/$f"
+          done
+          ls -la allure-results/history || true
 
       - uses: actions/setup-node@v4
         with:
@@ -73,8 +93,11 @@ jobs:
           allure generate allure-results --clean -o allure-report
 
       - uses: actions/configure-pages@v5
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: allure-report
-      - id: deploy
+
+      - name: Deploy to GitHub Pages
+        id: deploy
         uses: actions/deploy-pages@v4

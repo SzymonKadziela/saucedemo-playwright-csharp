@@ -18,6 +18,8 @@ public abstract class BaseTest : PageTest
     public async Task StartTracing()
     {
         Playwright.Selectors.SetTestIdAttribute("data-test");
+        AllureApi.AddTestParameter("browser", BrowserName);
+        AllureApi.AddParentSuite(BrowserName);
         Context.SetDefaultTimeout(10_000);
 
         await Context.Tracing.StartAsync(new()
