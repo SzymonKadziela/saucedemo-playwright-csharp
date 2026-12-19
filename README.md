@@ -1,4 +1,4 @@
-# SauceDemo – Playwright + C# UI tests
+# SauceDemo - Playwright + C# UI tests
 
 Automatyczne testy UI [SauceDemo](https://www.saucedemo.com) w **C# / .NET 8 / NUnit / Playwright**, zbudowane w oparciu o **Page Object Model**.
 
